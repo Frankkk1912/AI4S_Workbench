@@ -6,7 +6,7 @@ description: Acts as the Principal Investigator (PI) for Molecular Dynamics proj
 # MD Project Manager (`md-project-manager`)
 
 ## Overview
-This skill governs the "Head and Tail" of the AI4S Molecular Dynamics workflow. Because MD simulations take days or weeks to complete, the Agent's conversational context window will inevitably forget the biological rationale discussed before the simulation started.
+This skill governs the "Head and Tail" of the XORBIT molecular dynamics workflow. Because MD simulations take days or weeks to complete, the Agent's conversational context window will inevitably forget the biological rationale discussed before the simulation started.
 
 This skill solves "Context Amnesia" by establishing a **File-Based Memory System** using strict Markdown templates.
 

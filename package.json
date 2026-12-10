@@ -1,8 +1,8 @@
 {
-  "name": "ai4s-workbench",
+  "name": "xorbit",
   "version": "0.1.0",
   "private": true,
-  "description": "Public AI4S agent plugins and reusable skills.",
+  "description": "XORBIT: eXaminable Orchestration of Receptor Binding, Interactions & Trajectories. Agent plugin for docking-to-MD molecular modeling.",
   "license": "MIT",
   "repository": {
     "type": "git",

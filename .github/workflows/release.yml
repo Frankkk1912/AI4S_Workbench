@@ -1,4 +1,4 @@
-name: AI4S Workbench release
+name: XORBIT release
 
 on:
   push:
@@ -35,23 +35,15 @@ jobs:
           test "v$version" = "$GITHUB_REF_NAME"
       - name: Run repository release contracts
         run: |
-          (
-            cd plugins/molecular-modeling-workbench
-            npm run check
-            npm test
-          )
-          (
-            cd plugins/literature-workbench/source/literature-zotero-mcp
-            npm ci
-          )
-          node plugins/literature-workbench/scripts/assemble-plugin.mjs sync
-          node plugins/literature-workbench/scripts/assemble-plugin.mjs check
+          cd plugins/xorbit
+          npm run check
+          npm test
       - name: Package repository archive
         run: |
           mkdir -p artifact
-          archive="artifact/ai4s-workbench-${GITHUB_REF_NAME}.zip"
+          archive="artifact/xorbit-${GITHUB_REF_NAME}.zip"
           git archive --format=zip \
-            --prefix="ai4s-workbench/" \
+            --prefix="xorbit/" \
             --output="$archive" \
             "$GITHUB_SHA"
       - uses: actions/upload-artifact@v4
@@ -76,7 +68,7 @@ jobs:
           mapfile -d '' files < <(find artifacts -type f -name '*.zip' -print0)
           test "${#files[@]}" -gt 0
           tag="$GITHUB_REF_NAME"
-          args=(--generate-notes --title "AI4S Workbench $tag")
+          args=(--generate-notes --title "XORBIT $tag")
           case "$tag" in
             *-*) args+=(--prerelease) ;;
           esac
