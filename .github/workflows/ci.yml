@@ -1,4 +1,4 @@
-name: Molecular modeling workbench CI
+name: XORBIT CI
 
 on:
   push:
@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-22.04
     defaults:
       run:
-        working-directory: plugins/molecular-modeling-workbench
+        working-directory: plugins/xorbit
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6

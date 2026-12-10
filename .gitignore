@@ -52,7 +52,7 @@ __pycache__/
 *.log
 
 # Workbench-local onboarding and encrypted runtime artifacts
-ai4s-onboarding-*/
+xorbit-onboarding-*/
 release-evidence/**/environments/
 *.tar.gz.enc
 *.bak
