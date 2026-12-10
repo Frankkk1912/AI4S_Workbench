@@ -4,7 +4,7 @@
 
 > 把脆弱繁琐的对接到 MD 工具链，变成一句话即可启动、全程可审计的科研工作流。
 
-[![许可证：MIT](https://img.shields.io/badge/License-MIT-0F766E.svg)](../../LICENSE) [![版本：v0.2.0](https://img.shields.io/badge/Version-v0.2.0-2563EB.svg)](https://github.com/Frankkk1912/AI4S_Workbench) [![平台：WSL2](https://img.shields.io/badge/Platform-WSL2-0F766E.svg)](https://github.com/Frankkk1912/AI4S_Workbench)
+[![许可证：MIT](https://img.shields.io/badge/License-MIT-0F766E.svg)](../../LICENSE) [![版本：v0.2.0](https://img.shields.io/badge/Version-v0.2.0-2563EB.svg)](https://github.com/Frankkk1912/xorbit) [![平台：WSL2](https://img.shields.io/badge/Platform-WSL2-0F766E.svg)](https://github.com/Frankkk1912/xorbit)
 
 ## 概览（Overview）
 
@@ -59,7 +59,7 @@ flowchart TD
 > 把下面这段话粘贴给你的 coding agent，即可克隆插件、初始化 WSL 原生工作区，并在科学计算开始前审计全部前置条件。
 
 ```text
-拉取并安装 XORBIT 插件（https://github.com/Frankkk1912/AI4S_Workbench/tree/main/plugins/xorbit）：克隆仓库，在 WSL2 Ubuntu-22.04 中运行 bash scripts/setup-wsl-workbench.sh --agent codex（或 --agent claude）初始化工作台并生成 agent 清单。随后运行 molecular-modeling-environment 技能审计 WSL2 中必需的 CLI（GNINA/Vina、GROMACS、acpype、Open Babel、ChimeraX/PyMOL）、GPU 驱动、Python 3.10–3.12 + uv 运行时及平台前置条件，列出缺失项并指导我完成首次配置。
+拉取并安装 XORBIT 插件（https://github.com/Frankkk1912/xorbit/tree/main/plugins/xorbit）：克隆仓库，在 WSL2 Ubuntu-22.04 中运行 bash scripts/setup-wsl-workbench.sh --agent codex（或 --agent claude）初始化工作台并生成 agent 清单。随后运行 molecular-modeling-environment 技能审计 WSL2 中必需的 CLI（GNINA/Vina、GROMACS、acpype、Open Babel、ChimeraX/PyMOL）、GPU 驱动、Python 3.10–3.12 + uv 运行时及平台前置条件，列出缺失项并指导我完成首次配置。
 ```
 
 初始化器会诊断平台、写入 Agent handoff 与 onboarding checklist，并拒绝不安全路径或不受支持的宿主环境。请审阅每项安装或配置建议；在 `molecular-modeling-environment` 写出当前且 `ready: true` 的 `environment_receipt.json` 前，对接与 MD 始终保持阻塞。
@@ -70,8 +70,8 @@ flowchart TD
 
 ```bash
 cd "$HOME"
-git clone https://github.com/Frankkk1912/AI4S_Workbench.git
-cd AI4S_Workbench/plugins/xorbit
+git clone https://github.com/Frankkk1912/xorbit.git
+cd xorbit/plugins/xorbit
 node scripts/assemble-plugin.mjs check
 node scripts/verify-plugin.mjs
 ```
@@ -84,7 +84,7 @@ node scripts/verify-plugin.mjs
 
 ```bash
 npm install -g @openai/codex
-cd "$HOME/AI4S_Workbench/plugins/xorbit"
+cd "$HOME/xorbit/plugins/xorbit"
 bash scripts/setup-wsl-workbench.sh \
   --agent codex \
   --workspace "$HOME/XORBIT-Projects"
@@ -98,7 +98,7 @@ codex
 ### Claude Code
 
 ```bash
-cd "$HOME/AI4S_Workbench/plugins/xorbit"
+cd "$HOME/xorbit/plugins/xorbit"
 bash scripts/setup-wsl-workbench.sh \
   --agent claude \
   --workspace "$HOME/XORBIT-Projects"
@@ -201,7 +201,7 @@ claude
 ## 项目结构（Project Structure）
 
 ```text
-AI4S_Workbench/
+xorbit/
 ├── .github/workflows/              # Ubuntu CI 与 tag 发布工作流
 ├── plugins/
 │   └── xorbit/

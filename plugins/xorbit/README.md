@@ -4,7 +4,7 @@
 
 > Turn a fragile docking-to-MD toolchain into an auditable workflow you can launch with one prompt.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-0F766E.svg)](../../LICENSE) [![Version: v0.2.0](https://img.shields.io/badge/Version-v0.2.0-2563EB.svg)](https://github.com/Frankkk1912/AI4S_Workbench) [![Platform: WSL2](https://img.shields.io/badge/Platform-WSL2-0F766E.svg)](https://github.com/Frankkk1912/AI4S_Workbench)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0F766E.svg)](../../LICENSE) [![Version: v0.2.0](https://img.shields.io/badge/Version-v0.2.0-2563EB.svg)](https://github.com/Frankkk1912/xorbit) [![Platform: WSL2](https://img.shields.io/badge/Platform-WSL2-0F766E.svg)](https://github.com/Frankkk1912/xorbit)
 
 ## Overview
 
@@ -59,7 +59,7 @@ Both branches begin with environment evidence; an admitted docking pose can cros
 > Paste this into your coding agent to clone the plugin, initialize its WSL-native workspace, and audit every prerequisite before scientific work begins.
 
 ```text
-Fetch and install the XORBIT plugin (https://github.com/Frankkk1912/AI4S_Workbench/tree/main/plugins/xorbit): clone the repo, then in WSL2 Ubuntu-22.04 run bash scripts/setup-wsl-workbench.sh --agent codex (or --agent claude) to initialize the workbench and generate agent manifests. Then run the molecular-modeling-environment skill to audit required CLIs (GNINA/Vina, GROMACS, acpype, Open Babel, ChimeraX/PyMOL), GPU drivers, Python 3.10–3.12 + uv runtime, and platform prerequisites inside WSL2; report any missing items and guide me through configuring them before first use.
+Fetch and install the XORBIT plugin (https://github.com/Frankkk1912/xorbit/tree/main/plugins/xorbit): clone the repo, then in WSL2 Ubuntu-22.04 run bash scripts/setup-wsl-workbench.sh --agent codex (or --agent claude) to initialize the workbench and generate agent manifests. Then run the molecular-modeling-environment skill to audit required CLIs (GNINA/Vina, GROMACS, acpype, Open Babel, ChimeraX/PyMOL), GPU drivers, Python 3.10–3.12 + uv runtime, and platform prerequisites inside WSL2; report any missing items and guide me through configuring them before first use.
 ```
 
 The initializer diagnoses the platform, writes an Agent handoff and onboarding checklist, and refuses unsafe paths or unsupported hosts. Review every proposed installation or configuration action; docking and MD remain blocked until `molecular-modeling-environment` writes a current `environment_receipt.json` with `ready: true`.
@@ -70,8 +70,8 @@ Clone the public repository under the WSL Linux home filesystem, verify the asse
 
 ```bash
 cd "$HOME"
-git clone https://github.com/Frankkk1912/AI4S_Workbench.git
-cd AI4S_Workbench/plugins/xorbit
+git clone https://github.com/Frankkk1912/xorbit.git
+cd xorbit/plugins/xorbit
 node scripts/assemble-plugin.mjs check
 node scripts/verify-plugin.mjs
 ```
@@ -84,7 +84,7 @@ Then run the appropriate initializer from the same directory, review its generat
 
 ```bash
 npm install -g @openai/codex
-cd "$HOME/AI4S_Workbench/plugins/xorbit"
+cd "$HOME/xorbit/plugins/xorbit"
 bash scripts/setup-wsl-workbench.sh \
   --agent codex \
   --workspace "$HOME/XORBIT-Projects"
@@ -98,7 +98,7 @@ Complete Codex authentication through its official flow. The setup script record
 ### Claude Code
 
 ```bash
-cd "$HOME/AI4S_Workbench/plugins/xorbit"
+cd "$HOME/xorbit/plugins/xorbit"
 bash scripts/setup-wsl-workbench.sh \
   --agent claude \
   --workspace "$HOME/XORBIT-Projects"
@@ -201,7 +201,7 @@ Start an MD project from the ready environment receipt and, for this ligand syst
 ## Project Structure
 
 ```text
-AI4S_Workbench/
+xorbit/
 ├── .github/workflows/              # Ubuntu CI and tag-release workflows
 ├── plugins/
 │   └── xorbit/

@@ -2,12 +2,12 @@
 
 [English](README.md)
 
-[![许可证：MIT](https://img.shields.io/badge/License-MIT-0F766E.svg)](LICENSE) [![上一版：v0.1.0](https://img.shields.io/badge/Last%20release-v0.1.0-2563EB.svg)](https://github.com/Frankkk1912/AI4S_Workbench/releases/tag/v0.1.0)
+[![许可证：MIT](https://img.shields.io/badge/License-MIT-0F766E.svg)](LICENSE) [![上一版：v0.1.0](https://img.shields.io/badge/Last%20release-v0.1.0-2563EB.svg)](https://github.com/Frankkk1912/xorbit/releases/tag/v0.1.0)
 
 > **eXaminable Orchestration of Receptor Binding, Interactions & Trajectories。** 面向 Coding Agent 的可审计分子对接到分子动力学工作流。
 
 > [!NOTE]
-> **在找文献工作台（Literature Workbench）？** 本仓库原名 *AI4S Workbench*，曾同时包含两个工作台。文献部分现已独立为 **XPOLAR**，仓库在 [Frankkk1912/ai4s-literature-workbench](https://github.com/Frankkk1912/ai4s-literature-workbench)。本仓库现在只保留分子建模部分，并更名为 **XORBIT**。两者合一的旧版本仍可从 [v0.1.0](https://github.com/Frankkk1912/AI4S_Workbench/releases/tag/v0.1.0) 获取。
+> **在找文献工作台（Literature Workbench）？** 本仓库原名 *AI4S Workbench*，曾同时包含两个工作台。文献部分现已独立为 **XPOLAR**，仓库在 [Frankkk1912/ai4s-literature-workbench](https://github.com/Frankkk1912/ai4s-literature-workbench)。本仓库现在只保留分子建模部分，并更名为 **XORBIT**。两者合一的旧版本仍可从 [v0.1.0](https://github.com/Frankkk1912/xorbit/releases/tag/v0.1.0) 获取。
 
 ## 概览（Overview）
 
@@ -30,7 +30,7 @@ XORBIT 是一套面向 Codex CLI 与 Claude Code 的插件和可复用 Agent Ski
 ## 快速开始（Quick Start）
 
 ```text
-请从 https://github.com/Frankkk1912/AI4S_Workbench 拉取并为 Codex CLI 或 Claude Code 安装 XORBIT 插件。先确认 Windows 11、名称严格为 Ubuntu-22.04 的 WSL2 发行版，以及位于 WSL Linux home 而非 `/mnt/*` 的工作区；适用时运行只读 Windows 预检，初始化 WSL 工作台，并使用 `molecular-modeling-environment` 审计和验证当前 `environment_receipt.json`。请报告每项缺失要求；未经我审阅，不执行特权或破坏性变更；开始科研任务前，引导我完成首次配置。
+请从 https://github.com/Frankkk1912/xorbit 拉取并为 Codex CLI 或 Claude Code 安装 XORBIT 插件。先确认 Windows 11、名称严格为 Ubuntu-22.04 的 WSL2 发行版，以及位于 WSL Linux home 而非 `/mnt/*` 的工作区；适用时运行只读 Windows 预检，初始化 WSL 工作台，并使用 `molecular-modeling-environment` 审计和验证当前 `environment_receipt.json`。请报告每项缺失要求；未经我审阅，不执行特权或破坏性变更；开始科研任务前，引导我完成首次配置。
 ```
 
 科学计算锁定在 Windows 11 + WSL2 `Ubuntu-22.04`，要求 Python `>=3.10,<3.13`、`uv` 和原生 ext4 工作区；外部科学工具始终由用户明确管理。
@@ -40,8 +40,8 @@ XORBIT 是一套面向 Codex CLI 与 Claude Code 的插件和可复用 Agent Ski
 克隆仓库：
 
 ```bash
-git clone https://github.com/Frankkk1912/AI4S_Workbench.git
-cd AI4S_Workbench
+git clone https://github.com/Frankkk1912/xorbit.git
+cd xorbit
 ```
 
 在 Windows PowerShell 中运行只读预检；它会创建一个新的诊断目录：
@@ -54,7 +54,7 @@ cd plugins\xorbit
 在 WSL Linux home 文件系统下克隆或移动 checkout，禁止使用 `/mnt/*`；随后从 `Ubuntu-22.04` 初始化：
 
 ```bash
-cd "$HOME/AI4S_Workbench/plugins/xorbit"
+cd "$HOME/xorbit/plugins/xorbit"
 node scripts/assemble-plugin.mjs check
 node scripts/verify-plugin.mjs
 bash scripts/setup-wsl-workbench.sh \
@@ -85,7 +85,7 @@ codex plugin add xorbit@<marketplace-alias>
 以下是 Claude Code 插件命令，不是 shell 命令：
 
 ```text
-/plugin marketplace add Frankkk1912/AI4S_Workbench
+/plugin marketplace add Frankkk1912/xorbit
 /plugin install xorbit@xorbit
 ```
 
@@ -138,7 +138,7 @@ XORBIT 不注册 MCP server。
 ## 项目结构（Project Structure）
 
 ```text
-AI4S_Workbench/
+xorbit/
 ├── .claude-plugin/                    # Claude Code marketplace manifest
 ├── .github/workflows/                 # CI 与 release contract
 ├── plugins/
