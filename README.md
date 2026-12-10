@@ -2,12 +2,12 @@
 
 [中文文档](README_CN.md)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-0F766E.svg)](LICENSE) [![Last release: v0.1.0](https://img.shields.io/badge/Last%20release-v0.1.0-2563EB.svg)](https://github.com/Frankkk1912/AI4S_Workbench/releases/tag/v0.1.0)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0F766E.svg)](LICENSE) [![Last release: v0.1.0](https://img.shields.io/badge/Last%20release-v0.1.0-2563EB.svg)](https://github.com/Frankkk1912/xorbit/releases/tag/v0.1.0)
 
 > **eXaminable Orchestration of Receptor Binding, Interactions & Trajectories.** An auditable docking-to-molecular-dynamics workflow for coding agents.
 
 > [!NOTE]
-> **Looking for the Literature Workbench?** This repository used to be *AI4S Workbench* and held two workbenches. The literature half is now **XPOLAR** and lives at [Frankkk1912/ai4s-literature-workbench](https://github.com/Frankkk1912/ai4s-literature-workbench). This repository now holds only the molecular modeling half, renamed **XORBIT**. The combined release stays available as [v0.1.0](https://github.com/Frankkk1912/AI4S_Workbench/releases/tag/v0.1.0).
+> **Looking for the Literature Workbench?** This repository used to be *AI4S Workbench* and held two workbenches. The literature half is now **XPOLAR** and lives at [Frankkk1912/ai4s-literature-workbench](https://github.com/Frankkk1912/ai4s-literature-workbench). This repository now holds only the molecular modeling half, renamed **XORBIT**. The combined release stays available as [v0.1.0](https://github.com/Frankkk1912/xorbit/releases/tag/v0.1.0).
 
 ## Overview
 
@@ -30,7 +30,7 @@ Safety boundaries are explicit. Onboarding fails closed, makes no silent privile
 ## Quick Start
 
 ```text
-Fetch and install the XORBIT plugin from https://github.com/Frankkk1912/AI4S_Workbench for Codex CLI or Claude Code. Confirm Windows 11 with the exact Ubuntu-22.04 WSL2 distribution and a workspace under the WSL Linux home rather than `/mnt/*`, run the read-only Windows preflight when applicable, initialize the WSL workbench, and use `molecular-modeling-environment` to audit and verify a current `environment_receipt.json`. Report every missing requirement, make no privileged or destructive change without my review, and guide me through first-use configuration before starting research work.
+Fetch and install the XORBIT plugin from https://github.com/Frankkk1912/xorbit for Codex CLI or Claude Code. Confirm Windows 11 with the exact Ubuntu-22.04 WSL2 distribution and a workspace under the WSL Linux home rather than `/mnt/*`, run the read-only Windows preflight when applicable, initialize the WSL workbench, and use `molecular-modeling-environment` to audit and verify a current `environment_receipt.json`. Report every missing requirement, make no privileged or destructive change without my review, and guide me through first-use configuration before starting research work.
 ```
 
 Scientific execution is locked to Windows 11 with `Ubuntu-22.04` on WSL2, Python `>=3.10,<3.13`, `uv`, and a native ext4 workspace. External scientific tools remain explicit user-managed prerequisites.
@@ -40,8 +40,8 @@ Scientific execution is locked to Windows 11 with `Ubuntu-22.04` on WSL2, Python
 Clone the repository:
 
 ```bash
-git clone https://github.com/Frankkk1912/AI4S_Workbench.git
-cd AI4S_Workbench
+git clone https://github.com/Frankkk1912/xorbit.git
+cd xorbit
 ```
 
 From Windows PowerShell, the preflight is read-only and creates a new diagnostics directory:
@@ -54,7 +54,7 @@ cd plugins\xorbit
 Clone or move the checkout under the WSL Linux home filesystem (not `/mnt/*`), then initialize from `Ubuntu-22.04`:
 
 ```bash
-cd "$HOME/AI4S_Workbench/plugins/xorbit"
+cd "$HOME/xorbit/plugins/xorbit"
 node scripts/assemble-plugin.mjs check
 node scripts/verify-plugin.mjs
 bash scripts/setup-wsl-workbench.sh \
@@ -85,7 +85,7 @@ Do not assume that a machine-local alias such as `personal` will exist on anothe
 Run these as Claude Code plugin commands, not shell commands:
 
 ```text
-/plugin marketplace add Frankkk1912/AI4S_Workbench
+/plugin marketplace add Frankkk1912/xorbit
 /plugin install xorbit@xorbit
 ```
 
@@ -138,7 +138,7 @@ XORBIT does not register an MCP server.
 ## Project Structure
 
 ```text
-AI4S_Workbench/
+xorbit/
 ├── .claude-plugin/                    # Claude Code marketplace manifest
 ├── .github/workflows/                 # CI and release contracts
 ├── plugins/
